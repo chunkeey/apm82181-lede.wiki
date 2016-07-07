@@ -19,3 +19,4 @@ For flashing instructions, visit:
 [MR24 flashing instructions](https://github.com/riptidewave93/Openwrt-MR24/blob/master/README.md#flashing)
 
 ## Images
+Visit [OpenWRT-MR24](https://github.com/riptidewave93/Openwrt-MR24)
