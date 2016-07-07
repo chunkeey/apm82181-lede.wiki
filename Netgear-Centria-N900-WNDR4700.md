@@ -51,3 +51,7 @@ To use the initramfs method, follow the following steps:
    Note: Connect you tftp server on the last LAN port (not the WAN)
 
 ## Images
+From the [current release](https://github.com/chunkeey/apm82181-lede/releases/tag/2016-07-08)
+
+[lede-apm821xx-netgear-WNDR4700-squashfs-factory.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-netgear-WNDR4700-squashfs-factory.img)
+
