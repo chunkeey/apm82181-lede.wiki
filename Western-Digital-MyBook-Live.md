@@ -29,3 +29,8 @@ hit Enter to get to u-boot's console on the serial port and insert in the prompt
 Where 192.168.1.254 is your TFTP server's IPv4 address.
 
 ## Images
+
+From the [current release](https://github.com/chunkeey/apm82181-lede/releases/tag/2016-07-08)
+
+[lede-apm821xx-mbl-MyBookLiveSingle-ext4-rootfs.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-mbl-MyBookLiveSingle-ext4-rootfs.img)
+[lede-apm821xx-mbl-MyBookLiveDuo-ext4-rootfs.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-mbl-MyBookLiveDuo-ext4-rootfs.img)
