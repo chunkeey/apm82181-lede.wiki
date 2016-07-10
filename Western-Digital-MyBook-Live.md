@@ -13,9 +13,7 @@
 
 ## Installation on a MyBook Live
 
-This target produces a raw/uncompressed ext4 image can be directly installed on the internal HDD via "dd if=img.ext4 of=/dev/sdX". This can either be done in place with the stock MyBook Live firmware via ssh. Or by removing the HDD and writing the image with a different PC.
-
-The the compressed images are useful for sysupgrade.
+This target produces a raw/uncompressed ext4 image can be directly installed on the internal HDD via "dd if=img.ext4 of=/dev/sdX". This can be done "in place" with the stock MyBook Live firmware via ssh access. Another way is to connect the serial port to a PC, boot the recovery image and use sysupgrade. 
 
 ## Recovery (tftp via Serial)
 
@@ -29,8 +27,10 @@ hit Enter to get to u-boot's console on the serial port and insert in the prompt
 Where 192.168.1.254 is your TFTP server's IPv4 address.
 
 ## Images
+If you are looking for ready-to-go images, which can be installed directly on the HDDs:
 
-From the [current release](https://github.com/chunkeey/apm82181-lede/releases/tag/2016-07-08)
+MyBook Live Duo: [lede-apm821xx-mbl-MyBookLiveDuo-ext4-rootfs.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-mbl-MyBookLiveDuo-ext4-rootfs.img)
 
-[lede-apm821xx-mbl-MyBookLiveSingle-ext4-rootfs.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-mbl-MyBookLiveSingle-ext4-rootfs.img)
-[lede-apm821xx-mbl-MyBookLiveDuo-ext4-rootfs.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-mbl-MyBookLiveDuo-ext4-rootfs.img)
+MyBook Live: [lede-apm821xx-mbl-MyBookLiveSingle-ext4-rootfs.img](https://github.com/chunkeey/apm82181-lede/releases/download/2016-07-08/lede-apm821xx-mbl-MyBookLiveSingle-ext4-rootfs.img)
+
+Check here, for the latest [current release](https://github.com/chunkeey/apm82181-lede/releases/).
