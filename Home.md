@@ -1,6 +1,6 @@
 Welcome to the APM82181 LEDE wiki!
 
-This wiki contains useful information for getting [LEDE](https://www.lede-project.org/) onto the following devices:
+This wiki contains useful information for getting [LEDE](https://www.lede-project.org/) (The new OpenWRT) onto the following devices:
 
 - [[Cisco Meraki MR24|Cisco Meraki MR24]]
 
