@@ -4,7 +4,7 @@ This wiki contains useful information for getting [LEDE](https://www.lede-projec
 
 - [[Cisco Meraki MR24|Cisco Meraki MR24]]
 
-- [[Netgear Centria N900 WNDR4700 and WNDR47200|Netgear Centria N900 WNDR4700]]
+- [[Netgear Centria N900 WNDR4700 and WNDR4720|Netgear Centria N900 WNDR4700]]
 
 - [[Western Digital MyBook Live Series|Western Digital MyBook Live]]
 
