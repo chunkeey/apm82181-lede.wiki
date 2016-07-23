@@ -1,5 +1,5 @@
 # Merged
-
+This repo is getting outdated. The apm821xx platform support was merged into [LEDE](https://www.lede-project.org/).
 
 # Devices
 
