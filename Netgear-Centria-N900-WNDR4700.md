@@ -9,7 +9,7 @@
 * DRAM:	256 MB (ECC not enabled, 500 Mb/s, 32-bit, CL3)
 * NAND:	128 MiB (SLC, erase size: 128 KiB, page size: 2048, OOB size: 64)
 * ETH:	Atheros AR8327N Gigabit Switch (4 x LAN, 1 x WAN)
-* USB:	2 x 3.0 (Renesas uPD720202K8-711-BAA-A, [[**firmware not included**|usb3]])
+* USB:	2 x 3.0 (Renesas uPD720202K8-711-BAA-A, **firmware not included**)
 * SATA:	1 x SATA-II 3.5" Hard Drive Bay for HDDs (DesignWare SATA).
 * WLAN1:	Atheros AR9380 5GHz 802.11an 3:3x3
 * WLAN2:	Atheros AR9581 2.4GHz 802.11bgn 3:3x3
@@ -52,11 +52,11 @@ From the [current release](https://github.com/chunkeey/apm82181-lede/releases/ta
 
 ## Known Issues and Limitations
 
-### <a name="usb3">non-working USB 3.0 Ports
-The firmware for the USB 3.0 Host chip is not included anymore due to the lack of a redistributable license for it. Therefore the two USB 3.0 ports will not work out-of-the-box. Please, either install the uPD7070x-firmware manually. Or, alternatively: download the firmware-file K2013080.mem and put it into /lib/firmware on the WNDR4700.
-If you know someone at Renesas who can help: Please contact us! Without a Signed-off firmware license we can't ship it anymore.
+### non-working USB 3.0 Ports
+The firmware for the USB 3.0 Host chip is not included anymore due to the lack of a redistributable license for it. Therefore the two USB 3.0 ports will not work out-of-the-box. Please install the uPD7070x-firmware manually.
+If you know someone at Renesas/NEC who can help: Please contact us! Without a Signed-off firmware license we can't ship it anymore.
 
-### <a name="sysupgrade">System upgrade via sysupgrade
+### System upgrade via sysupgrade
 The devicetree flash area is currently NOT updated by sysupgrade. Until the devicetree definition is stable, this can lead to all sorts of hardware detection problems! So make sure, if you experience issues: make a backup of your configuration and try the fw_recovery method. If you are unsure whenever this affects you: test if you can reproduce your issue with the initramfs method. As it will always have up-to-date device-tree definitions.
 
 Note: One implication of this is that unlike some other platforms, it isn't easily possible to boot the initramfs image and run a sysupgrade to install the image on a stock router. Please use the web admin site or fw_recovery method for this.
