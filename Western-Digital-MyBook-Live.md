@@ -13,18 +13,27 @@
 
 ## Installation on a MyBook Live
 
-This target produces a raw/uncompressed ext4 image can be directly installed on the internal HDD via "dd if=img.ext4 of=/dev/sdX". This can be done "in place" with the stock MyBook Live firmware via ssh access. Another way is to connect the serial port to a PC, boot the recovery image and use sysupgrade. 
+**WARNING: The partition table gets wiped during the installation. Backup your data on the MyBook before you start!**
 
-## Recovery (tftp via Serial)
+The MyBook Live target produces a raw/uncompressed ext4 image can be directly installed on the internal HDD via "dd if=img.ext4 of=/dev/sdX". This can be done "in place" with the stock MyBook Live firmware via ssh access. Another way is to connect the serial port to a PC, boot the initramfs image and use sysupgrade. 
 
-WARNING: The serial port needs a TTL/RS-232 v3.3 level converter!
+## initramfs + dtb (tftp via Serial)
+**WARNING: The serial port needs a TTL/RS-232 3.3v level converter!**
 
-The recovery.tar image needs to be extracted to a tftp server directory. During the boot of the MyBook Live (Duo)  
-hit Enter to get to u-boot's console on the serial port and insert in the prompt:
+The initramfs + dtb method allows you to test the LEDE Distribution on your device. It's also useful for recovery and development.
 
- '# setenv serverip 192.168.1.254; setenv ipaddr 192.168.1.1; run net_self
-
-Where 192.168.1.254 is your TFTP server's IPv4 address.
+    1. copy the initramfs and device tree (*.dtb) into tftp's server directory
+       # cp *-initramfs-kernel.bin to /tftp-server/mbl.bin
+       # cp *-ext4-kernel.dtb to /tftp-server/fdt.bin
+    
+    2. Connect the MyBook Live (Duo) serial port.
+    
+    3. Hit Enter during u-boot and insert these three lines:
+       # setenv serverip 192.168.1.254; setenv ipaddr 192.168.1.1;
+       # tftp ${kernel_addr_r} mbl.bin; tftp ${fdt_addr_r} fdt.bin
+       # run addtty addmisc; bootm ${kernel_addr_r} - ${fdt_addr_r}
+    
+       Where 192.168.1.254 is your TFTP server and 192.168.1.1 is your MyBook Live device.
 
 ## Images
 If you are looking for ready-to-go images, which can be installed directly on the HDDs:
