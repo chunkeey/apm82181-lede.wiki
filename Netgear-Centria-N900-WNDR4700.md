@@ -56,6 +56,35 @@ From the [current release](https://github.com/chunkeey/apm82181-lede/releases/ta
 The firmware for the USB 3.0 Host chip is not included anymore due to the lack of a redistributable license for it. Therefore the two USB 3.0 ports will not work out-of-the-box. Please install the uPD7070x-firmware manually.
 If you know someone at Renesas/NEC who can help: Please contact us! Without a Signed-off firmware license we can't ship it anymore.
 
+### Missing USB 3.0 Chip
+A user reported that the USB 3.0 chip on his WNDR4700 did not work. Upon further inspection, it turned out that the chip wasn't available/scannable in the bootloader either:
+
+    PCIE0: successfully set as root-complex
+        03  00  168c  0030  0280  ff
+        02  02  111d  803a  0604  00
+        04  00  168c  0033  0280  ff
+        02  03  111d  803a  0604  00
+        02  04  111d  803a  0604  00
+        01  00  111d  803a  0604  00
+
+whereas the expected output is:
+
+    PCIE0: successfully set as root-complex                                                                                                              
+        03  00  168c  0030  0280  ff                                                                                                                 
+        02  02  111d  803a  0604  00                                                                                                                 
+        04  00  168c  0033  0280  ff                                                                                                                 
+        02  03  111d  803a  0604  00                                                                                                                 
+        05  00  1912  0015  0c03  00                                                                                                                
+        02  04  111d  803a  0604  00                                                                                                                 
+        01  00  111d  803a  0604  00 
+
+(Note the extra **05  00  1912  0015  0c03  00** entry!)
+
+Thankfully, he was able to regain the use of his usb chip:
+> Sunday I disassemble the router to see if some visible damage are on the board.
+> I found nothing, so I assembled the box and started, then happened the magic USB LED change to blue,
+> I assume maybe some capacitor or other other parts joking with me, never mind it's working now."
+
 ### System upgrade via sysupgrade
 The devicetree flash area is currently NOT updated by sysupgrade. Until the devicetree definition is stable, this can lead to all sorts of hardware detection problems! So make sure, if you experience issues: make a backup of your configuration and try the fw_recovery method. If you are unsure whenever this affects you: test if you can reproduce your issue with the initramfs method. As it will always have up-to-date device-tree definitions.
 
