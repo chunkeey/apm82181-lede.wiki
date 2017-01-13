@@ -15,7 +15,7 @@
 
 **WARNING: The partition table gets wiped during the installation. Backup your data on the MyBook before you start!**
 
-The MyBook Live target produces a raw/uncompressed ext4 image can be directly installed on the internal HDD via "dd if=img.ext4 of=/dev/sdX". This can be done "in place" with the stock MyBook Live firmware via ssh access. Another way is to connect the serial port to a PC, boot the initramfs image and use sysupgrade. 
+The MyBook Live target produces a compressed ext4 image. It needs to be decompressed with gunzip before it can be  installed on the internal HDD via "dd if=img.ext4 of=/dev/sdX". This can be done "in place" with the stock MyBook Live firmware via ssh access. Another way is to connect the serial port to a PC, boot the initramfs image and use sysupgrade. 
 
 ## initramfs + dtb (tftp via Serial)
 **WARNING: The serial port needs a TTL/RS-232 3.3v level converter!**
